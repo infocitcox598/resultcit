@@ -2847,6 +2847,93 @@ table.tab-sheet-table tbody tr:nth-child(even) {
 
 }
 
+
+/* ---------- Result report (A4 portrait list) ---------- */
+.rpt-sheet {
+  width: 210mm;
+  max-width: 100%;
+  min-height: 297mm;
+  margin: 0 auto 12px;
+  background: #fff;
+  color: #0F172A;
+  padding: 0;
+  box-sizing: border-box;
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-md);
+  font-family: 'Noto Sans Bengali', 'Poppins', sans-serif;
+  overflow: hidden;
+  border: 1px solid #CBD5E1;
+}
+.rpt-head {
+  background: linear-gradient(135deg, #0F766E 0%, #115E59 55%, #134E4A 100%);
+  color: #fff;
+  text-align: center;
+  padding: 20px 18px 16px;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.rpt-head--banner { background: #fff; color: #0F172A; padding: 10px 14px 12px; border-bottom: 3px solid #0F766E; }
+.rpt-banner { display: block; width: 100%; max-height: 130px; object-fit: contain; margin: 0 auto 10px; }
+.rpt-logo { max-height: 70px; max-width: 100%; object-fit: contain; background: #fff; border-radius: 8px; padding: 4px; margin-bottom: 8px; }
+.rpt-inst-name { font-size: 24px; font-weight: 800; margin: 0 0 8px; line-height: 1.3; }
+.rpt-title {
+  display: inline-block; font-size: 15px; font-weight: 700; margin: 0;
+  padding: 4px 22px; border-radius: 999px;
+  background: #FBBF24; color: #422006; letter-spacing: .3px;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.rpt-body { padding: 16px 18px 14px; }
+.rpt-toggle-list { display: grid; gap: 8px; margin-top: 10px; }
+.rpt-toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border: 1px solid rgba(148,163,184,.35); border-radius: 10px; cursor: pointer; background: rgba(255,255,255,.04); }
+.rpt-toggle-row input { width: 20px; height: 20px; accent-color: #0F766E; cursor: pointer; }
+.rpt-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 14px; }
+.rpt-chip {
+  background: #F0FDFA; border: 1px solid #99F6E4; color: #134E4A;
+  border-radius: 8px; padding: 5px 12px; font-size: 13px;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.rpt-chip b { color: #0F766E; }
+.rpt-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; border: 1px solid #94A3B8; border-radius: 8px; overflow: hidden; }
+.rpt-table th, .rpt-table td { padding: 6px 8px; text-align: center; border-bottom: 1px solid #E2E8F0; }
+.rpt-table td.rpt-name { text-align: left; }
+.rpt-table th { background: #134E4A; color: #fff; font-weight: 700; border-bottom: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.rpt-table tbody tr:nth-child(even) td { background: #F8FAFC; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.rpt-table tbody tr:last-child td { border-bottom: none; }
+.rpt-gpa { font-weight: 700; }
+.rpt-gpa--fail { color: #B91C1C; }
+.rpt-table thead { display: table-header-group; }
+.rpt-table tr { break-inside: avoid; page-break-inside: avoid; }
+.rpt-foot { margin-top: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 12px; color: #475569; }
+
+@media print {
+  html[data-print-mode="report-page"] .dashboard-page,
+  html[data-print-mode="report-page"] #instPageSearchResult,
+  html[data-print-mode="report-page"] #instPageTabulation,
+  html[data-print-mode="report-page"] #pubResultBox,
+  html[data-print-mode="report-page"] #publicResultView,
+  html[data-print-mode="report-page"] #dashboardView,
+  html[data-print-mode="report-page"] #loginView { display: none !important; }
+  html[data-print-mode="report-page"] #instPageReports { display: block !important; }
+  html[data-print-mode="report-page"] #instPageReports > *:not(#rptSheetWrap) { display: none !important; }
+  html[data-print-mode="report-page"] #rptSheetWrap > *:not(#rptSheet) { display: none !important; }
+  html[data-print-mode="report-page"],
+  html[data-print-mode="report-page"] body {
+    width: auto !important; height: auto !important; min-height: 0 !important;
+    margin: 0 !important; padding: 0 !important; overflow: visible !important;
+  }
+  html[data-print-mode="report-page"] .rpt-sheet {
+    width: auto !important; min-height: 0 !important; margin: 0 !important;
+    padding: 0 !important; box-shadow: none !important; border-radius: 0 !important; border: none !important;
+    overflow: visible !important; opacity: 1 !important;
+  }
+  html[data-print-mode="report-page"] .rpt-sheet * {
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  html[data-print-mode="report-page"] .dashboard-view,
+  html[data-print-mode="report-page"] .dashboard-main {
+    min-height: 0 !important; height: auto !important; padding: 0 !important; display: block !important;
+  }
+}
+
 /* =========================================================
    GLOBAL CONFIRM MODAL (delete confirmations, etc.)
    ========================================================= */
@@ -4045,7 +4132,7 @@ table.tab-sheet-table tbody tr:nth-child(even) {
         </a>
         <a href="#" class="nav-item" data-inst-nav="reports">
           <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
-          <span>রিপোর্ট</span>
+          <span>ফলাফল রিপোর্ট</span>
         </a>
         <a href="#" class="nav-item" data-inst-nav="settings">
           <i class="fa-solid fa-gear" aria-hidden="true"></i>
@@ -4788,6 +4875,99 @@ table.tab-sheet-table tbody tr:nth-child(even) {
         </div>
       </div>
 
+      <!-- ============ INSTITUTE PAGE: RESULT REPORT ============ -->
+      <div id="instPageReports" class="dashboard-page d-none">
+        <div id="rptError" class="alert-box alert-box--error d-none" role="alert"></div>
+        <div class="settings-card" id="rptPickerCard">
+          <h3 class="settings-card-title">
+            <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+            ফলাফল রিপোর্ট
+          </h3>
+          <p class="settings-card-desc">
+            সেশন, শ্রেণি ও পরীক্ষা নির্বাচন করে ফলাফল বিবরণী তৈরি করুন — A4 পোর্ট্রেট আকারে প্রিন্ট করা যাবে।
+          </p>
+          <div class="institute-form-grid">
+            <div class="form-group">
+              <label for="rptSessionSelect" class="form-label">সেশন</label>
+              <div class="input-shell">
+                <span class="input-icon" aria-hidden="true"><i class="fa-solid fa-calendar-days"></i></span>
+                <select class="form-control custom-input custom-select" id="rptSessionSelect">
+                  <option value="">— সেশন নির্বাচন করুন —</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="rptClassSelect" class="form-label">শ্রেণি</label>
+              <div class="input-shell">
+                <span class="input-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
+                <select class="form-control custom-input custom-select" id="rptClassSelect">
+                  <option value="">— শ্রেণি নির্বাচন করুন —</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="rptExamSelect" class="form-label">পরীক্ষা</label>
+              <div class="input-shell">
+                <span class="input-icon" aria-hidden="true"><i class="fa-solid fa-file-pen"></i></span>
+                <select class="form-control custom-input custom-select" id="rptExamSelect">
+                  <option value="">— পরীক্ষা নির্বাচন করুন —</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="institute-form-actions">
+            <button type="button" class="btn btn-login settings-save-btn" id="rptGenerateBtn">
+              <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+              রিপোর্ট তৈরি করুন
+            </button>
+            <button type="button" class="btn-cancel-edit" id="rptSettingsBtn">
+              <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+              সেটিং
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-card d-none" id="rptSettingsCard">
+          <h3 class="settings-card-title">
+            <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+            ফলাফল বিবরণী — সেটিং
+          </h3>
+          <p class="settings-card-desc">
+            ফলাফল বিবরণীতে যে কলামগুলো দেখাতে চান সেগুলো চালু করুন।
+          </p>
+          <div id="rptColumnToggles" class="rpt-toggle-list"></div>
+          <p class="settings-card-desc" id="rptRankNote" style="margin-top:10px;"></p>
+          <div class="institute-form-actions">
+            <button type="button" class="btn btn-login settings-save-btn" id="rptSettingsSaveBtn">
+              <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
+              সংরক্ষণ করুন
+            </button>
+            <button type="button" class="btn-cancel-edit" id="rptSettingsBackBtn">
+              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              ফিরে যান
+            </button>
+          </div>
+        </div>
+
+        <div id="rptSheetWrap" class="d-none">
+          <div class="institute-form-actions" style="margin: 20px 0 12px; justify-content: flex-end;">
+            <button type="button" class="btn-cancel-edit" id="rptBackBtn">
+              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              নতুন সিলেকশন
+            </button>
+            <button type="button" class="btn-cancel-edit" id="rptImageBtn">
+              <i class="fa-solid fa-image" aria-hidden="true"></i>
+              ছবি সংরক্ষণ (শেয়ার)
+            </button>
+            <button type="button" class="btn-cancel-edit" id="rptPrintBtn">
+              <i class="fa-solid fa-print" aria-hidden="true"></i>
+              প্রিন্ট করুন
+            </button>
+          </div>
+          <div id="rptSheet" class="rpt-sheet"></div>
+        </div>
+      </div>
+
       <!-- ============ INSTITUTE PAGE: DELETE RESULTS ============ -->
       <div id="instPageDeleteResults" class="dashboard-page d-none">
 
@@ -5148,6 +5328,7 @@ const INSTITUTES_COL = collection(db, "institutes");
 const PRINT_PAGE_BOXES = {
   'transcript-page': 'A4 portrait',
   'tab-sheet-page': 'A4 landscape',
+  'report-page': 'A4 portrait',
 };
 
 function setPrintPageName(name) {
@@ -5161,7 +5342,7 @@ function setPrintPageName(name) {
     document.head.appendChild(styleEl);
   }
   const size = PRINT_PAGE_BOXES[name] || 'A4 portrait';
-  const margin = name === 'tab-sheet-page' ? '10mm' : '25mm';
+  const margin = name === 'tab-sheet-page' ? '10mm' : (name === 'report-page' ? '15mm' : '25mm');
   styleEl.textContent = `@page { size: ${size}; margin: ${margin}; }`;
 }
 
@@ -5821,6 +6002,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const instPageResults     = document.getElementById('instPageResults');
   const instPageSearchResult = document.getElementById('instPageSearchResult');
   const instPageTabulation  = document.getElementById('instPageTabulation');
+  const instPageReports     = document.getElementById('instPageReports');
   const instPageDeleteResults = document.getElementById('instPageDeleteResults');
   const instPageSettings    = document.getElementById('instPageSettings');
   const instPagePlaceholder = document.getElementById('instPagePlaceholder');
@@ -6522,7 +6704,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'result-list': 'ফলাফল তালিকা',
     tabulation: 'টেবুলেশন শীট',
     'delete-results': 'ফলাফল ডিলিট',
-    reports: 'রিপোর্ট',
+    reports: 'ফলাফল রিপোর্ট',
     settings: 'সেটিংস'
   };
 
@@ -6536,6 +6718,7 @@ document.addEventListener('DOMContentLoaded', () => {
     instPageResultList.classList.add('d-none');
     instPageTabulation.classList.add('d-none');
     instPageDeleteResults.classList.add('d-none');
+    instPageReports.classList.add('d-none');
     instPageSettings.classList.add('d-none');
     instPagePlaceholder.classList.add('d-none');
     hideInstSettingsAlerts();
@@ -6568,6 +6751,9 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (key === 'delete-results') {
       renderDeleteResultsPickers();
       instPageDeleteResults.classList.remove('d-none');
+    } else if (key === 'reports') {
+      renderReportPickers();
+      instPageReports.classList.remove('d-none');
     } else if (key === 'settings') {
       instCredentialsForm.reset();
       renderBannerSettings();
@@ -7284,6 +7470,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const ABSENT_MARK = 'অনু';
   const HIFZ_MARK = 'হিফজ';
+    function isJunkSubjectName(name) {
+      const n = String(name ?? '').trim();
+      return n === '' || /^(__)?empty(_\d+)?$/i.test(n);
+    }
 
   function isAbsentValue(v) {
     return v === ABSENT_MARK;
@@ -7903,7 +8093,12 @@ document.addEventListener('DOMContentLoaded', () => {
           return;
         }
 
-        const subjectKeys = firstRowKeys.filter((k) => k !== rollKey && k !== nameKey);
+        const subjectKeys = firstRowKeys.filter((k) => {
+          if (k === rollKey || k === nameKey) return false;
+          if (isJunkSubjectName(k)) return false;
+          // Drop columns where every cell is blank (stray formatted columns)
+          return rows.some((row) => String(row[k] ?? '').trim() !== '');
+        });
         if (subjectKeys.length === 0) {
           showResultUploadError('ফাইলে কোনো বিষয়ের কলাম পাওয়া যায়নি।');
           resultUploadStatus.textContent = '';
@@ -8770,6 +8965,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ? r.subjectOrder
             : Object.keys(r.subjects || {});
           order.forEach((s) => {
+            if (isJunkSubjectName(s)) return;
             if (!seenSubjects.has(s)) { seenSubjects.add(s); subjects.push(s); }
           });
         });
@@ -9458,6 +9654,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ? r.subjectOrder
             : Object.keys(r.subjects || {});
           order.forEach((s) => {
+            if (isJunkSubjectName(s)) return;
             if (!seenSubjects.has(s)) {
               seenSubjects.add(s);
               subjects.push(s);
@@ -9488,6 +9685,308 @@ document.addEventListener('DOMContentLoaded', () => {
     tabPrintBtn.addEventListener('click', () => {
       setPrintPageName('tab-sheet-page');
       window.print();
+    });
+  }
+
+
+  /* ---------------------------------------------------------
+     ফলাফল রিপোর্ট — A4 portrait list: roll, name, total, GPA
+  --------------------------------------------------------- */
+  const rptSessionSelect = document.getElementById('rptSessionSelect');
+  const rptClassSelect   = document.getElementById('rptClassSelect');
+  const rptExamSelect    = document.getElementById('rptExamSelect');
+  const rptGenerateBtn   = document.getElementById('rptGenerateBtn');
+  const rptError         = document.getElementById('rptError');
+  const rptPickerCard    = document.getElementById('rptPickerCard');
+  const rptSheetWrap     = document.getElementById('rptSheetWrap');
+  const rptSheet         = document.getElementById('rptSheet');
+  const rptBackBtn       = document.getElementById('rptBackBtn');
+  const rptPrintBtn      = document.getElementById('rptPrintBtn');
+
+  function renderReportPickers() {
+    if (!rptSessionSelect || !currentInstitute) return;
+    rptError.classList.add('d-none');
+    rptSheetWrap.classList.add('d-none');
+    rptSettingsCard.classList.add('d-none');
+    rptPickerCard.classList.remove('d-none');
+    const fill = (sel, list, ph) => {
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">${ph}</option>`;
+      list.forEach((v) => {
+        const opt = document.createElement('option');
+        opt.value = v; opt.textContent = v;
+        sel.appendChild(opt);
+      });
+      sel.value = list.includes(prev) ? prev : '';
+    };
+    fill(rptSessionSelect, currentInstitute.sessions || [], '— সেশন নির্বাচন করুন —');
+    fill(rptClassSelect, currentInstitute.classes || [], '— শ্রেণি নির্বাচন করুন —');
+    populateExamOptions(rptSessionSelect.value, rptClassSelect.value, rptExamSelect);
+  }
+
+  if (rptSessionSelect) {
+    rptSessionSelect.addEventListener('change', () => populateExamOptions(rptSessionSelect.value, rptClassSelect.value, rptExamSelect));
+    rptClassSelect.addEventListener('change', () => populateExamOptions(rptSessionSelect.value, rptClassSelect.value, rptExamSelect));
+  }
+
+  /* Report column settings (stored on the institute doc) */
+  const RPT_COLUMN_DEFS = [
+    { key: 'roll',  label: 'রোল',               def: true },
+    { key: 'name',  label: 'নাম',               def: true },
+    { key: 'total', label: 'মোট প্রাপ্ত নম্বর', def: true },
+    { key: 'gpa',   label: 'জিপিএ',             def: true },
+    { key: 'grade', label: 'গ্রেড',             def: false },
+    { key: 'rank',  label: 'মেধাক্রম',          def: false }
+  ];
+  function getReportColumns() {
+    const saved = (currentInstitute && currentInstitute.reportColumns) || {};
+    const out = {};
+    RPT_COLUMN_DEFS.forEach((c) => { out[c.key] = saved[c.key] != null ? !!saved[c.key] : c.def; });
+    if (currentInstitute && currentInstitute.meritRankEnabled === false) out.rank = false;
+    return out;
+  }
+  const rptSettingsBtn = document.getElementById('rptSettingsBtn');
+  const rptSettingsCard = document.getElementById('rptSettingsCard');
+  const rptColumnToggles = document.getElementById('rptColumnToggles');
+  const rptRankNote = document.getElementById('rptRankNote');
+  const rptSettingsSaveBtn = document.getElementById('rptSettingsSaveBtn');
+  const rptSettingsBackBtn = document.getElementById('rptSettingsBackBtn');
+
+  function openReportSettings() {
+    rptError.classList.add('d-none');
+    const cols = getReportColumns();
+    const rankOff = currentInstitute.meritRankEnabled === false;
+    rptColumnToggles.innerHTML = RPT_COLUMN_DEFS.map((c) => `
+      <label class="rpt-toggle-row">
+        <span>${c.label}${c.key === 'rank' && rankOff ? ' (মেধাক্রম বন্ধ আছে)' : ''}</span>
+        <input type="checkbox" data-rpt-col="${c.key}" ${cols[c.key] ? 'checked' : ''} ${c.key === 'rank' && rankOff ? 'disabled' : ''}>
+      </label>`).join('');
+    rptRankNote.textContent = rankOff ? 'মেধাক্রম দেখাতে সুপার এডমিনকে আপনার প্রতিষ্ঠানের মেধাক্রম চালু করতে বলুন।' : '';
+    rptPickerCard.classList.add('d-none');
+    rptSheetWrap.classList.add('d-none');
+    rptSettingsCard.classList.remove('d-none');
+  }
+  function closeReportSettings() {
+    rptSettingsCard.classList.add('d-none');
+    rptPickerCard.classList.remove('d-none');
+  }
+  if (rptSettingsBtn) rptSettingsBtn.addEventListener('click', openReportSettings);
+  if (rptSettingsBackBtn) rptSettingsBackBtn.addEventListener('click', closeReportSettings);
+  if (rptSettingsSaveBtn) {
+    rptSettingsSaveBtn.addEventListener('click', async () => {
+      const next = {};
+      rptColumnToggles.querySelectorAll('input[data-rpt-col]').forEach((inp) => {
+        next[inp.dataset.rptCol] = inp.checked;
+      });
+      if (!Object.values(next).some(Boolean)) {
+        showRptError('কমপক্ষে একটি কলাম চালু রাখুন।');
+        return;
+      }
+      rptSettingsSaveBtn.disabled = true;
+      try {
+        await updateDoc(doc(db, 'institutes', currentInstitute.key), { reportColumns: next });
+        currentInstitute = { ...currentInstitute, reportColumns: next };
+        closeReportSettings();
+      } catch (err) {
+        console.error('Save report settings failed:', err);
+        showRptError('সেটিং সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।');
+      } finally {
+        rptSettingsSaveBtn.disabled = false;
+      }
+    });
+  }
+
+  function showRptError(msg) {
+    rptError.textContent = msg;
+    rptError.classList.remove('d-none');
+  }
+
+  if (rptGenerateBtn) {
+    rptGenerateBtn.addEventListener('click', async () => {
+      rptError.classList.add('d-none');
+      const session = rptSessionSelect.value;
+      const className = rptClassSelect.value;
+      const examName = rptExamSelect.value;
+      if (!session || !className || !examName) {
+        showRptError('অনুগ্রহ করে সেশন, শ্রেণি ও পরীক্ষা — তিনটিই নির্বাচন করুন।');
+        return;
+      }
+      rptGenerateBtn.disabled = true;
+      try {
+        const q = query(
+          collection(db, 'institutes', currentInstitute.key, 'results'),
+          where('session', '==', session),
+          where('className', '==', className),
+          where('examName', '==', examName)
+        );
+        const snap = await getDocs(q);
+        const rows = snap.docs.map((d) => d.data());
+        if (rows.length === 0) {
+          showRptError('এই সেশন/শ্রেণি/পরীক্ষার জন্য কোনো ফলাফল পাওয়া যায়নি।');
+          return;
+        }
+        rows.sort((a, b) => {
+          const an = parseFloat(a.roll);
+          const bn = parseFloat(b.roll);
+          if (!Number.isNaN(an) && !Number.isNaN(bn)) return an - bn;
+          return String(a.roll).localeCompare(String(b.roll));
+        });
+        const cols = getReportColumns();
+        const rankMap = cols.rank
+          ? computeMeritRanks(rows, getMeritRankBasis(currentInstitute), getMeritRankTiebreaks(currentInstitute), getMeritRankTieMode(currentInstitute))
+          : null;
+        const fmtGpa = (v) => {
+          const n = parseFloat(v);
+          return Number.isNaN(n) ? escapeHtml(v) : n.toFixed(2);
+        };
+        const heads = [];
+        if (cols.roll) heads.push('<th>রোল</th>');
+        if (cols.name) heads.push('<th>নাম</th>');
+        if (cols.total) heads.push('<th>মোট প্রাপ্ত নম্বর</th>');
+        if (cols.gpa) heads.push('<th>জিপিএ</th>');
+        if (cols.grade) heads.push('<th>গ্রেড</th>');
+        if (cols.rank) heads.push('<th>মেধাক্রম</th>');
+        const body = rows.map((r) => {
+          const absent = isAbsentValue(r.grade);
+          const failCls = r.grade === 'F' ? ' rpt-gpa--fail' : '';
+          const cells = [];
+          if (cols.roll) cells.push(`<td>${escapeHtml(r.roll)}</td>`);
+          if (cols.name) cells.push(`<td class="rpt-name">${escapeHtml(r.name)}</td>`);
+          if (cols.total) cells.push(`<td>${absent ? 'N/A' : escapeHtml(r.totalMarks)}</td>`);
+          if (cols.gpa) cells.push(`<td class="rpt-gpa${failCls}">${absent ? 'N/A' : fmtGpa(r.gpa)}</td>`);
+          if (cols.grade) cells.push(`<td class="rpt-gpa${failCls}">${escapeHtml(r.grade)}</td>`);
+          if (cols.rank) {
+            const rk = rankMap.get(r);
+            cells.push(`<td>${absent ? 'N/A' : (rk != null ? escapeHtml(rk) : '-')}</td>`);
+          }
+          return `<tr>${cells.join('')}</tr>`;
+        }).join('');
+        const total = rows.length;
+        const passed = rows.filter((r) => !isAbsentValue(r.grade) && r.grade !== 'F').length;
+        const today = new Date().toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' });
+        const hasBanner = !!currentInstitute.bannerUrl;
+        const headHtml = hasBanner
+          ? `<div class="rpt-head rpt-head--banner">
+               <img class="rpt-banner" src="${escapeHtml(currentInstitute.bannerUrl)}" alt="" crossorigin="anonymous">
+               <h3 class="rpt-title">ফলাফল বিবরণী</h3>
+             </div>`
+          : `<div class="rpt-head">
+               <h2 class="rpt-inst-name">${escapeHtml(currentInstitute.name)}</h2>
+               <h3 class="rpt-title">ফলাফল বিবরণী</h3>
+             </div>`;
+        rptSheet.innerHTML = `
+          ${headHtml}
+          <div class="rpt-body">
+            <div class="rpt-chips">
+              <span class="rpt-chip"><b>পরীক্ষা:</b> ${escapeHtml(examName)}</span>
+              <span class="rpt-chip"><b>শ্রেণি:</b> ${escapeHtml(className)}</span>
+              <span class="rpt-chip"><b>সেশন:</b> ${escapeHtml(session)}</span>
+            </div>
+            <table class="rpt-table">
+              <thead><tr>${heads.join('')}</tr></thead>
+              <tbody>${body}</tbody>
+            </table>
+            <div class="rpt-foot">
+              <span>মোট শিক্ষার্থী: ${total} জন · উত্তীর্ণ: ${passed} জন</span>
+              <span>তারিখ: ${today}</span>
+            </div>
+          </div>`;
+        rptPickerCard.classList.add('d-none');
+        rptSheetWrap.classList.remove('d-none');
+      } catch (err) {
+        console.error('Generate report failed:', err);
+        showRptError('রিপোর্ট তৈরি করা যায়নি। আবার চেষ্টা করুন।');
+      } finally {
+        rptGenerateBtn.disabled = false;
+      }
+    });
+  }
+
+  if (rptBackBtn) {
+    rptBackBtn.addEventListener('click', () => {
+      rptSheetWrap.classList.add('d-none');
+      rptPickerCard.classList.remove('d-none');
+    });
+  }
+  const rptImageBtn = document.getElementById('rptImageBtn');
+  function loadHtml2Canvas() {
+    if (window.html2canvas) return Promise.resolve(window.html2canvas);
+    return new Promise((resolve, reject) => {
+      const sc = document.createElement('script');
+      sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+      sc.onload = () => resolve(window.html2canvas);
+      sc.onerror = () => reject(new Error('html2canvas load failed'));
+      document.head.appendChild(sc);
+    });
+  }
+  if (rptImageBtn) {
+    rptImageBtn.addEventListener('click', async () => {
+      rptImageBtn.disabled = true;
+      try {
+        const h2c = await loadHtml2Canvas();
+        const canvas = await h2c(rptSheet, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+        canvas.toBlob((blob) => {
+          if (!blob) { showRptError('ছবি তৈরি করা যায়নি।'); return; }
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'ফলাফল-বিবরণী.png';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        }, 'image/png');
+      } catch (err) {
+        console.error('Report image failed:', err);
+        showRptError('ছবি তৈরি করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন, অথবা প্রিন্ট থেকে PDF করুন।');
+      } finally {
+        rptImageBtn.disabled = false;
+      }
+    });
+  }
+  /* Print the report from an isolated iframe so none of the app's
+     global print rules (hidden views, sidebars, other pages) can
+     leak a blank page in front of it. */
+  function printReportInFrame() {
+    const css = [];
+    Array.from(document.styleSheets).forEach((sheet) => {
+      try {
+        Array.from(sheet.cssRules).forEach((rule) => {
+          if (rule.type === 1 && rule.selectorText && rule.selectorText.includes('.rpt-')) css.push(rule.cssText);
+        });
+      } catch (e) { /* cross-origin sheet */ }
+    });
+    const links = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+      .map((l) => `<link rel="stylesheet" href="${l.href}">`).join('');
+    const old = document.getElementById('rptPrintFrame');
+    if (old) old.remove();
+    const frame = document.createElement('iframe');
+    frame.id = 'rptPrintFrame';
+    frame.setAttribute('aria-hidden', 'true');
+    frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;';
+    document.body.appendChild(frame);
+    const d = frame.contentDocument;
+    d.open();
+    d.write(`<!doctype html><html><head><meta charset="utf-8"><title>ফলাফল বিবরণী</title>${links}
+      <style>
+        @page { size: A4 portrait; margin: 12mm; }
+        html, body { margin: 0; padding: 0; background: #fff; font-family: 'Noto Sans Bengali','Poppins',sans-serif; }
+        ${css.join('\n')}
+        .rpt-sheet { width: auto !important; min-height: 0 !important; margin: 0 !important; box-shadow: none !important; border-radius: 0 !important; border: none !important; overflow: visible !important; }
+        * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      </style></head><body>${rptSheet.outerHTML}</body></html>`);
+    d.close();
+    const go = () => {
+      try { frame.contentWindow.focus(); frame.contentWindow.print(); }
+      catch (e) { console.error('Report print failed:', e); showRptError('প্রিন্ট শুরু করা যায়নি।'); }
+    };
+    const imgs = Array.from(d.images);
+    Promise.all(imgs.map((im) => im.complete ? null : new Promise((r) => { im.onload = im.onerror = r; })))
+      .then(() => setTimeout(go, 400));
+  }
+
+  if (rptPrintBtn) {
+    rptPrintBtn.addEventListener('click', () => {
+      printReportInFrame();
     });
   }
 
